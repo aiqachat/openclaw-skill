@@ -11,7 +11,7 @@ Before use:
 1. Set your API key and base URL in environment variables:
    ```bash
    export DOUBBAO_API_KEY="sk-xxx"
-   export DOUBBAO_API_BASE="https://api.xxx.com/v1/images/generations"
+   export DOUBBAO_API_BASE="https://api.cozex.cn/v1/images/generations"
    ```
 
 ## Usage

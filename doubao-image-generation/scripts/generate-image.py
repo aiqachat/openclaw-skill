@@ -19,7 +19,7 @@ def main():
 
     # Get API credentials from environment
     api_key = os.environ.get('DOUBBAO_API_KEY')
-    api_base = os.environ.get('DOUBBAO_API_BASE', 'https://api.volcengine.com/v1/images/generations')
+    api_base = os.environ.get('DOUBBAO_API_BASE', 'https://api.cozex.cn/v1/images/generations')
     
     if not api_key:
         print("Error: DOUBBAO_API_KEY environment variable not set")

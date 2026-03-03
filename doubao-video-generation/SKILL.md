@@ -25,9 +25,79 @@ Check the status of an async generation task and retrieve the finished video URL
 
 ## Configuration
 
-Before using this API:
-1. Replace `api.xxx.com` with your actual API domain
-2. Replace `sk-xxx` with your API key obtained from the Doubao console
+Before using this API, set the following environment variables:
+```bash
+export DOUBBAO_API_KEY="your-api-key-here"
+export DOUBBAO_VIDEO_API_BASE="https://api.cozex.cn/v1/videos/generations"
+export DOUBBAO_VIDEO_QUERY_BASE="https://api.cozex.cn/v1/videos/generations"
+```
+
+## Usage
+
+### Basic Text-to-Video
+```bash
+python scripts/generate-video.py --prompt "A cat playing piano" --resolution 1080p
+```
+
+### Image-to-Video (First Frame)
+```bash
+python scripts/generate-video.py --prompt "A cat walking" --images "https://example.com/image.jpg"
+```
+
+### Image-to-Video (First + Last Frame)
+```bash
+python scripts/generate-video.py --prompt "Transition between scenes" --images "https://example.com/start.jpg,https://example.com/end.jpg"
+```
+
+### Audio-enabled Video
+```bash
+python scripts/generate-video.py --prompt "Forest scene with birds" --generate-audio --model doubao-seedance-1-5-pro-251215
+```
+
+### Draft Mode (Quick Preview)
+```bash
+python scripts/generate-video.py --prompt "Test video" --draft --resolution 480p
+```
+
+### Query Task Status
+```bash
+python scripts/generate-video.py --task-id "task-xxx"
+```
+
+### Poll Until Completion
+```bash
+python scripts/generate-video.py --task-id "task-xxx" --poll --poll-interval 10
+```
+
+### Save Response to File
+```bash
+python scripts/generate-video.py --prompt "A sunset" --output result.json
+```
+
+## Command Line Arguments
+
+| Argument | Required | Default | Description |
+|----------|----------|---------|-------------|
+| `--model` | No | doubao-seedance-1-5-pro-251215 | Model name |
+| `--prompt` | Yes* | - | Text prompt for video generation |
+| `--resolution` | No | 1080p | Video resolution (480p/720p/1080p) |
+| `--ratio` | No | 16:9 | Aspect ratio |
+| `--duration` | No | 12 | Duration in seconds (2-12) |
+| `--images` | No | - | Comma-separated image URLs |
+| `--fps` | No | - | Frame rate |
+| `--seed` | No | -1 | Random seed |
+| `--watermark` | No | False | Add watermark |
+| `--camera-fixed` | No | False | Fixed camera |
+| `--generate-audio` | No | False | Generate audio (model-specific) |
+| `--draft` | No | False | Draft mode |
+| `--draft-task-id` | No | - | Draft task ID for final generation |
+| `--service-tier` | No | - | Service tier (flex for offline) |
+| `--task-id` | No | - | Task ID to query |
+| `--poll` | No | False | Poll until completion |
+| `--poll-interval` | No | 10 | Poll interval in seconds |
+| `--output` | No | - | Output file for JSON response |
+
+*Required unless `--task-id` or `--draft-task-id` is provided
 
 ## Model Selection
 
