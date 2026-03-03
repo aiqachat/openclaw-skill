@@ -8,11 +8,19 @@ description: Volcano Engine Doubao Seedream image generation API integration. Su
 ## Configuration
 
 Before use:
-1. Set your API key and base URL in environment variables:
+1. Create a `.env` file in the project root directory:
    ```bash
-   export DOUBBAO_API_KEY="sk-xxx"
-   export DOUBBAO_API_BASE="https://api.cozex.cn/v1/images/generations"
+   DOUBBAO_API_KEY=your_api_key_here
+   DOUBBAO_API_BASE=https://api.cozex.cn/v1/images/generations
    ```
+   
+2. Or copy from `.env.example`:
+   ```bash
+   cp .env.example .env
+   # Edit .env and add your API key
+   ```
+
+The script will automatically load configuration from the `.env` file.
 
 ## Usage
 

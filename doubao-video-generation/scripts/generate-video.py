@@ -4,8 +4,14 @@ import os
 import requests
 import json
 import time
+from pathlib import Path
+from dotenv import load_dotenv
 
 def main():
+    # Load .env file from project root
+    env_path = Path(__file__).parent.parent.parent / '.env'
+    load_dotenv(env_path)
+    
     parser = argparse.ArgumentParser(description='Doubao Seedance Video Generation')
     parser.add_argument('--model', default='doubao-seedance-1-5-pro-251215', 
                         help='Model name: doubao-seedance-1-0-pro-250528, doubao-seedance-1-0-pro-fast-251015, doubao-seedance-1-5-pro-251215')
@@ -29,11 +35,12 @@ def main():
     args = parser.parse_args()
 
     # Get API credentials from environment
-    api_key = os.environ.get('DOUBBAO_API_KEY')
-    api_base = os.environ.get('DOUBBAO_VIDEO_API_BASE', 'https://api.volcengine.com/v1/videos/generations')
+    api_key = os.getenv('DOUBBAO_API_KEY')
+    api_base = os.getenv('DOUBBAO_VIDEO_API_BASE', 'https://api.cozex.cn/v1/videos/generations')
     
     if not api_key:
-        print("Error: DOUBBAO_API_KEY environment variable not set")
+        print("Error: DOUBBAO_API_KEY not found in .env file or environment variables")
+        print(f"Please create a .env file at: {env_path}")
         exit(1)
 
     # If task ID is provided, query task instead of creating new one

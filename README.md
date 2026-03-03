@@ -28,7 +28,27 @@ Doubao AI skills for OpenClaw - 豆包图像/视频生成技能
 
 ## 安装方式
 
-### 方式一：通过 OpenClaw 安装（推荐）
+### 1. 安装依赖
+```bash
+pip install -r requirements.txt
+```
+
+### 2. 配置 API 密钥
+创建 `.env` 文件：
+```bash
+cp .env.example .env
+# 编辑 .env 文件，添加你的 API 密钥
+```
+
+`.env` 文件内容示例：
+```
+DOUBBAO_API_KEY=your_api_key_here
+DOUBBAO_API_BASE=https://api.cozex.cn/v1/images/generations
+DOUBBAO_VIDEO_API_BASE=https://api.cozex.cn/v1/videos/generations
+DOUBBAO_VIDEO_QUERY_BASE=https://api.cozex.cn/v1/videos/generations
+```
+
+### 3. 安装技能到 OpenClaw（可选）
 ```bash
 # 克隆仓库
 git clone https://github.com/aiqachat/openclaw-skill.git
@@ -38,7 +58,7 @@ cd openclaw-skill
 sudo cp -r doubao-image-generation doubao-video-generation /usr/lib/node_modules/openclaw/skills/
 ```
 
-### 方式二：通过 skill 包安装
+或通过 skill 包安装：
 ```bash
 # 下载 skill 文件
 wget https://github.com/aiqachat/openclaw-skill/releases/download/v1.0.0/doubao-video-generation.skill

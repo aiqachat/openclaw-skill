@@ -3,8 +3,14 @@ import argparse
 import os
 import requests
 import json
+from pathlib import Path
+from dotenv import load_dotenv
 
 def main():
+    # Load .env file from project root
+    env_path = Path(__file__).parent.parent.parent / '.env'
+    load_dotenv(env_path)
+    
     parser = argparse.ArgumentParser(description='Doubao Seedream Image Generation')
     parser.add_argument('--model', default='doubao-seedream-5-0-260128', 
                         help='Model name: doubao-seedream-4-0-250828, doubao-seedream-4-5-251128, doubao-seedream-5-0-260128')
@@ -18,11 +24,12 @@ def main():
     args = parser.parse_args()
 
     # Get API credentials from environment
-    api_key = os.environ.get('DOUBBAO_API_KEY')
-    api_base = os.environ.get('DOUBBAO_API_BASE', 'https://api.cozex.cn/v1/images/generations')
+    api_key = os.getenv('DOUBBAO_API_KEY')
+    api_base = os.getenv('DOUBBAO_API_BASE', 'https://api.cozex.cn/v1/images/generations')
     
     if not api_key:
-        print("Error: DOUBBAO_API_KEY environment variable not set")
+        print("Error: DOUBBAO_API_KEY not found in .env file or environment variables")
+        print(f"Please create a .env file at: {env_path}")
         exit(1)
 
     # Build request payload

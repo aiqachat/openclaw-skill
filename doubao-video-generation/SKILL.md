@@ -25,12 +25,20 @@ Check the status of an async generation task and retrieve the finished video URL
 
 ## Configuration
 
-Before using this API, set the following environment variables:
+Before using this API, create a `.env` file in the project root directory:
 ```bash
-export DOUBBAO_API_KEY="your-api-key-here"
-export DOUBBAO_VIDEO_API_BASE="https://api.cozex.cn/v1/videos/generations"
-export DOUBBAO_VIDEO_QUERY_BASE="https://api.cozex.cn/v1/videos/generations"
+DOUBBAO_API_KEY=your_api_key_here
+DOUBBAO_VIDEO_API_BASE=https://api.cozex.cn/v1/videos/generations
+DOUBBAO_VIDEO_QUERY_BASE=https://api.cozex.cn/v1/videos/generations
 ```
+
+Or copy from `.env.example`:
+```bash
+cp .env.example .env
+# Edit .env and add your API key
+```
+
+The script will automatically load configuration from the `.env` file.
 
 ## Usage
 
