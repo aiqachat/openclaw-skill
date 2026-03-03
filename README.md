@@ -1,9 +1,20 @@
 # openclaw-skills
-Doubao AI skills for OpenClaw - 豆包视频生成技能
+Doubao AI skills for OpenClaw - 豆包图像/视频生成技能
 
 ## 可用技能
 
-### 1. doubao-video-generation
+### 1. doubao-image-generation
+调用豆包图像生成 API 生成图片，支持文生图、图生图（图像变化扩图）等功能。
+
+### 功能特性
+- ✅ 文生图：通过文本描述生成图片
+- ✅ 图生图：基于输入图片进行修改或扩图
+- ✅ 支持多种生成比例和尺寸
+- ✅ 异步任务查询获取结果
+
+---
+
+### 2. doubao-video-generation
 调用豆包 Seedance 模型 API 生成视频，支持文生视频、图生视频、有声视频生成等功能。
 
 ### 功能特性
@@ -24,7 +35,7 @@ git clone https://github.com/aiqachat/openclaw-skill.git
 cd openclaw-skill
 
 # 复制技能到 OpenClaw 技能目录
-sudo cp -r doubao-video-generation /usr/lib/node_modules/openclaw/skills/
+sudo cp -r doubao-image-generation doubao-video-generation /usr/lib/node_modules/openclaw/skills/
 ```
 
 ### 方式二：通过 skill 包安装
