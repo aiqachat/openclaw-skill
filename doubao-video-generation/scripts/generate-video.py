@@ -36,7 +36,7 @@ def main():
 
     # Get API credentials from environment
     api_key = os.getenv('DOUBBAO_API_KEY')
-    api_base = os.getenv('DOUBBAO_VIDEO_API_BASE', 'https://api.cozex.cn/v1/videos/generations')
+    api_base = os.getenv('DOUBBAO_VIDEO_API_BASE', 'https://api.cozex.cn/v1/video/generations')
     
     if not api_key:
         print("Error: DOUBBAO_API_KEY not found in .env file or environment variables")
@@ -122,7 +122,7 @@ def main():
 def query_task(task_id, api_key, api_base, poll=False, poll_interval=10, output=None):
     """Query task status with optional polling"""
     # Use task query endpoint
-    query_base = os.environ.get('DOUBBAO_VIDEO_QUERY_BASE', 'https://api.cozex.cn/v1/videos/generations')
+    query_base = os.environ.get('DOUBBAO_VIDEO_QUERY_BASE', 'https://api.cozex.cn/v1/video/generations')
     url = f"{query_base}/{task_id}"
     
     headers = {
@@ -141,7 +141,9 @@ def query_task(task_id, api_key, api_base, poll=False, poll_interval=10, output=
             print(response.text)
             raise
         
-        status = result.get('status', 'UNKNOWN')
+        # Parse nested response structure: result.data.status
+        data = result.get('data', {})
+        status = data.get('status', 'UNKNOWN')
         print(f"Status: {status}")
         
         if status in ['SUCCESS', 'FAILED'] or not poll:
@@ -161,7 +163,11 @@ def query_task(task_id, api_key, api_base, poll=False, poll_interval=10, output=
     
     # Print video URL if available
     if status == 'SUCCESS':
-        video_url = result.get('output', {}).get('url') or result.get('data', [{}])[0].get('url')
+        # Try multiple possible URL locations in the nested structure
+        video_url = (
+            data.get('url') or 
+            data.get('data', {}).get('content', {}).get('video_url')
+        )
         if video_url:
             print(f"\nGenerated video URL: {video_url}")
             print("Note: URLs are valid for 24 hours only.")
